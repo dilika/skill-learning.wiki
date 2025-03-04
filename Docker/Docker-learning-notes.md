@@ -122,3 +122,5 @@ docker rmi $(docker images -q) -f
 
 🚀 **En appliquant ces bonnes pratiques, vos déploiements Docker seront plus sûrs et prévisibles !**
 
+Working with containers
+Containers are run-time instances of images, and you can start one or more containers from a single image.
