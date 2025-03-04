@@ -121,7 +121,9 @@ Docker propose Docker Scout, un outil intégré permettant d'identifier les vuln
 
 Vous pouvez utiliser la commande suivante pour obtenir un aperçu rapide des vulnérabilités présentes dans une image :
 
+```sh
 docker scout quickview nigelpoulton/tu-demo:latest
+```
 
 🔹 Fonctionnement :
 
@@ -132,48 +134,53 @@ docker scout quickview nigelpoulton/tu-demo:latest
 
 Si vous souhaitez obtenir plus de détails, notamment des recommandations de correction, utilisez :
 
+```sh 
 docker scout cves nigelpoulton/tu-demo:latest
+```
 
 💡 Cette commande permet d’identifier les CVEs (Common Vulnerabilities and Exposures) et propose des solutions adaptées.
 Commandes Clés pour Gérer les Images Docker
 📥 Télécharger une image
 
+```sh
 docker pull alpine:latest
+```
 
 ⮕ Télécharge alpine:latest depuis Docker Hub (ou un autre registre).
 📋 Lister les images locales
-
+```sh
 docker images --digests
+```
 
 ⮕ Affiche toutes les images locales avec leurs SHA256 hashes.
 🔎 Inspecter une image
-
+```sh
 docker inspect <image_id>
-
+```
 ⮕ Affiche des métadonnées détaillées sur l’image.
 🏷️ Vérifier un manifeste d’image
-
+```sh
 docker manifest inspect ghcr.io/regclient/regctl
-
+```
 ⮕ Permet d’examiner les manifestes multi-architectures d’une image.
 🏗️ Construire et gérer des images avancées
-
+```sh
 docker buildx imagetools inspect <image>
-
+```
 ⮕ Utilise Buildx pour travailler avec les manifestes et builds multi-architectures.
 🛡️ Scanner une image pour des vulnérabilités
-
+```sh
 docker scout cves <image>
-
+```
 ⮕ Analyse les failles de sécurité et propose des corrections.
 🗑️ Supprimer une image
-
+```sh
 docker rmi <image_id>
-
+```
 ⮕ Supprime une image locale.
-
+```sh
 docker rmi $(docker images -q) -f
-
+```
 ⮕ Supprime toutes les images stockées localement.
 
 📌 Résumé du Chapitre : Les Images Docker
