@@ -135,3 +135,77 @@ Si vous souhaitez obtenir plus de détails, notamment des recommandations de cor
 docker scout cves nigelpoulton/tu-demo:latest
 
 💡 Cette commande permet d’identifier les CVEs (Common Vulnerabilities and Exposures) et propose des solutions adaptées.
+Commandes Clés pour Gérer les Images Docker
+📥 Télécharger une image
+
+docker pull alpine:latest
+
+⮕ Télécharge alpine:latest depuis Docker Hub (ou un autre registre).
+📋 Lister les images locales
+
+docker images --digests
+
+⮕ Affiche toutes les images locales avec leurs SHA256 hashes.
+🔎 Inspecter une image
+
+docker inspect <image_id>
+
+⮕ Affiche des métadonnées détaillées sur l’image.
+🏷️ Vérifier un manifeste d’image
+
+docker manifest inspect ghcr.io/regclient/regctl
+
+⮕ Permet d’examiner les manifestes multi-architectures d’une image.
+🏗️ Construire et gérer des images avancées
+
+docker buildx imagetools inspect <image>
+
+⮕ Utilise Buildx pour travailler avec les manifestes et builds multi-architectures.
+🛡️ Scanner une image pour des vulnérabilités
+
+docker scout cves <image>
+
+⮕ Analyse les failles de sécurité et propose des corrections.
+🗑️ Supprimer une image
+
+docker rmi <image_id>
+
+⮕ Supprime une image locale.
+
+docker rmi $(docker images -q) -f
+
+⮕ Supprime toutes les images stockées localement.
+
+📌 Résumé du Chapitre : Les Images Docker
+
+Dans ce chapitre, vous avez appris les bases essentielles des images Docker :
+
+1️⃣ Qu’est-ce qu’une image ?
+
+    Contient tout le nécessaire pour exécuter une application en tant que conteneur.
+    Comprend un OS minimal, du code source, des dépendances et des métadonnées.
+    Peut être utilisée pour créer plusieurs conteneurs identiques.
+
+2️⃣ Comment Docker construit une image ?
+
+    Docker empile des couches en lecture seule et les présente comme un objet unique.
+    Chaque image possède un manifest décrivant ses couches et leur agencement.
+
+3️⃣ Tags & Digests
+
+    Les tags (noms d’images) sont mutables et peuvent pointer vers des versions différentes avec le temps.
+    Chaque image a un digest (SHA256) unique et immuable, garantissant l’exactitude du téléchargement.
+
+4️⃣ Sécurité des images
+
+    Docker Hub propose des images officielles vérifiées, mais il faut toujours rester prudent.
+    Images pouvant partager des couches pour optimiser l’espace et la rapidité.
+
+5️⃣ Compatibilité multi-architectures
+
+    Docker simplifie la création et le téléchargement d’images pour différentes architectures CPU (ARM, AMD, etc.).
+
+6️⃣ Analyse des vulnérabilités avec Docker Scout
+
+    Docker Scout scanne les images pour détecter des failles et propose des correctifs.
+    Intégré à Docker CLI, Docker Hub et Docker Desktop (nécessite un abonnement).
