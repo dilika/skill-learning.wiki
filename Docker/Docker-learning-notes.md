@@ -113,3 +113,25 @@ docker buildx build --platform linux/amd64,linux/arm64 -t mon-image:latest .
 - **Évitez `latest` en production et versionnez proprement (`1.5.1`, `1.5.2`, etc.)**.  
 
 👉 **En appliquant ces pratiques, vos builds et déploiements Docker seront plus robustes et prévisibles !** 🚀
+
+🔍 Analyse de Sécurité avec Docker Scout
+
+Docker propose Docker Scout, un outil intégré permettant d'identifier les vulnérabilités de sécurité dans les images Docker.
+🚀 Vérification Rapide avec docker scout quickview
+
+Vous pouvez utiliser la commande suivante pour obtenir un aperçu rapide des vulnérabilités présentes dans une image :
+
+docker scout quickview nigelpoulton/tu-demo:latest
+
+🔹 Fonctionnement :
+
+    Si l’image n’est pas présente localement, Docker la télécharge depuis Docker Hub.
+    Il effectue ensuite une analyse locale des vulnérabilités.
+
+📌 Analyse Approfondie avec docker scout cves
+
+Si vous souhaitez obtenir plus de détails, notamment des recommandations de correction, utilisez :
+
+docker scout cves nigelpoulton/tu-demo:latest
+
+💡 Cette commande permet d’identifier les CVEs (Common Vulnerabilities and Exposures) et propose des solutions adaptées.
